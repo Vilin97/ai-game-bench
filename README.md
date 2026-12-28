@@ -64,6 +64,7 @@ token, tests it and saves it. To use a machine that is already logged in instead
    [these](https://vilin97.github.io/ai-game-bench/) [pages](https://vilin97.github.io/ai-game-bench/privacy/).
 3. Create an OAuth client of type *Desktop app* and save its JSON as `~/.config/ai-game-bench/youtube_client.json`.
 4. Run `uv run bench youtube-login` and follow the steps. Google warns that the app is unverified; it is your own.
+5. Optional: write a playlist's id to `~/.config/ai-game-bench/youtube_playlist` and every upload joins it.
 
 **Secrets:** `uv run bench secrets push` saves the tokens to the Azure Key Vault `vas-default` as
 `ai-game-bench-*`. On another machine, `uv run bench secrets pull` restores them. Both need `az login`; matches

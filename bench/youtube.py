@@ -9,9 +9,11 @@ from urllib.parse import parse_qs, urlparse
 from .players import CONFIG_DIR
 from .render import match_data
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+MANAGE = "https://www.googleapis.com/auth/youtube"  # adding to a playlist needs this; uploading alone doesn't
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", MANAGE]
 CLIENT = CONFIG_DIR / "youtube_client.json"  # OAuth "Desktop app" client from Google Cloud
 TOKEN = CONFIG_DIR / "youtube_token.json"
+PLAYLIST = CONFIG_DIR / "youtube_playlist"  # id of the playlist every upload joins; optional
 
 
 def metadata(run: Path, privacy: str) -> dict:
@@ -82,11 +84,12 @@ def upload(run: Path, privacy: str = "private") -> str:
         return json.loads(done.read_text())["url"]
     if not TOKEN.exists():
         raise SystemExit("Not signed in to YouTube. Run: uv run bench youtube-login")
-    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    creds = Credentials.from_authorized_user_file(str(TOKEN))  # with the access that sign-in granted
     if not creds.valid:
         creds.refresh(Request())
         _save(creds)
-    request = build("youtube", "v3", credentials=creds).videos().insert(
+    api = build("youtube", "v3", credentials=creds)
+    request = api.videos().insert(
         part="snippet,status",
         body=metadata(run, privacy),
         media_body=MediaFileUpload(str(run / "video.mp4"), mimetype="video/mp4", resumable=True, chunksize=8 << 20),
@@ -100,5 +103,17 @@ def upload(run: Path, privacy: str = "private") -> str:
         "actual_privacy": response["status"]["privacyStatus"],
         "channel": response["snippet"]["channelTitle"],
     }
-    done.write_text(json.dumps(result, indent=1))
+    done.write_text(json.dumps(result, indent=1))  # before the playlist, so a failure there can't cause a second upload
+    if PLAYLIST.exists():
+        if MANAGE in (creds.scopes or []):
+            playlist = PLAYLIST.read_text().strip()
+            _add_to_playlist(api, playlist, response["id"])
+            done.write_text(json.dumps(result | {"playlist": playlist}, indent=1))
+        else:
+            print("Not added to the playlist: this sign-in only allows uploads. Run: uv run bench youtube-login")
     return result["url"]
+
+
+def _add_to_playlist(api, playlist: str, video: str) -> None:
+    item = {"playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": video}}
+    api.playlistItems().insert(part="snippet", body={"snippet": item}).execute(num_retries=5)
