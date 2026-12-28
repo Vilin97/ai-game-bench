@@ -7,13 +7,40 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pyte
 
-def find_token(recording: str) -> str | None:
-    """The last token shown. Narrow terminals wrap it over several lines, up to a blank line."""
-    text = re.sub(r"\x1b\[(\d*)C", lambda m: " " * int(m[1] or 1), recording)  # cursor moves used as spaces
-    text = re.sub(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[@-_])", "", text).replace("\r", "")
-    found = re.findall(r"sk-ant-[\w-]+(?:[ ]*\n[ ]*[\w-]+(?=[ ]*(?:\n|$)))*", text)
-    return re.sub(r"\s", "", found[-1]) if found else None
+
+def final_screen(recording: str, rows: int, cols: int) -> list[str]:
+    """What the terminal showed at the end.
+
+    Claude redraws only the characters that changed and jumps over the rest, so the raw output has
+    gaps. Replaying it through a terminal emulator gives the text a person would see.
+    """
+    if recording.startswith("Script started"):  # header added by `script`
+        recording = recording.partition("\n")[2]
+    screen = pyte.HistoryScreen(cols, rows, history=5000, ratio=1)
+    pyte.Stream(screen).feed(recording)
+    above = ["".join(line[x].data for x in range(cols)) for line in screen.history.top]
+    return [line.rstrip() for line in [*above, *screen.display]]
+
+
+def find_wrapped(lines: list[str], start: str) -> str | None:
+    """The last run of text beginning with `start`, joined over wrapped lines up to a blank or shorter one."""
+    for i in reversed(range(len(lines))):
+        if (at := lines[i].find(start)) < 0:
+            continue
+        parts = [lines[i][at:]]
+        for line in lines[i + 1 :]:
+            if not line.strip() or " " in line.strip():
+                break
+            parts.append(line.strip())
+        return "".join(parts)
+    return None
+
+
+def find_token(recording: str, rows: int, cols: int) -> str | None:
+    found = find_wrapped(final_screen(recording, rows, cols), "sk-ant-")
+    return found if found and re.fullmatch(r"[\w-]+", found) else None
 
 
 def works(token: str) -> bool:
@@ -24,8 +51,10 @@ def works(token: str) -> bool:
 
 
 def main() -> None:
-    log, out = map(Path, sys.argv[1:])
-    token = find_token(log.read_text(errors="replace"))
+    log, out, rows, cols = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+    # newline="" keeps carriage returns, which the emulator needs.
+    with log.open(errors="replace", newline="") as f:
+        token = find_token(f.read(), rows, cols)
     if not token:
         sys.exit("No token was created. Run this again.")
     if not works(token):

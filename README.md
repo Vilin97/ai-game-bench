@@ -58,8 +58,9 @@ token, tests it and saves it.
 **YouTube:**
 
 1. In [Google Cloud](https://console.cloud.google.com), create a project and enable *YouTube Data API v3*.
-2. Set up the OAuth consent screen as *External* and publish it to *In production*. In *Testing*, the sign-in
-   expires every 7 days.
+2. Set up the OAuth consent screen as *External*, add a home page and a privacy policy under *Branding*, and
+   publish it to *In production*. In *Testing*, the sign-in expires every 7 days. This project uses
+   [these](https://vilin97.github.io/ai-game-bench/) [pages](https://vilin97.github.io/ai-game-bench/privacy/).
 3. Create an OAuth client of type *Desktop app* and save its JSON as `~/.config/ai-game-bench/youtube_client.json`.
 4. Run `uv run bench youtube-login` and follow the steps. Google warns that the app is unverified; it is your own.
 
