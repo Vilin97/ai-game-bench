@@ -39,6 +39,14 @@ Fan project, not affiliated with the game's publisher or the AI companies."""
     }
 
 
+def _code_from(address: str, state: str) -> str | None:
+    """The sign-in code in the address Google redirected to, if it belongs to this sign-in."""
+    address = address.strip()
+    url = urlparse(address if "://" in address else f"http://{address}")
+    query = parse_qs(url.query)
+    return query.get("code", [None])[0] if url.netloc == "localhost:8765" and query.get("state") == [state] else None
+
+
 def login() -> None:
     """One-time consent. Works over SSH: approve in any browser, then paste the address it lands on."""
     from google_auth_oauthlib.flow import InstalledAppFlow
@@ -47,12 +55,12 @@ def login() -> None:
         raise SystemExit(f"Put the OAuth client JSON from Google Cloud at {CLIENT} first (see README).")
     flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES, redirect_uri="http://localhost:8765/")
     url, state = flow.authorization_url(access_type="offline", prompt="consent")
-    print(f"1. Open this link and approve access for the channel to upload to:\n\n{url}\n")
-    print("2. The browser then shows a page that can't load (localhost:8765). That is expected.")
-    query = parse_qs(urlparse(input("3. Paste the full address of that page here: ").strip()).query)
-    if query.get("state") != [state] or "code" not in query:
-        raise SystemExit("That address is not from this sign-in. Run the command again.")
-    flow.fetch_token(code=query["code"][0])
+    print(f"1. Open this link and allow access for the channel to upload to:\n\n{url}\n")
+    print('   Google warns that the app is unverified. It is your own: choose "Advanced", then "Go to AI Game Bench".')
+    print("2. Keep going until you land on a page that can't load. Its address starts with localhost:8765.")
+    while not (code := _code_from(input("3. Paste the full address of that page here: "), state)):
+        print("   That isn't the final page. Its address starts with localhost:8765 and comes after the last Continue.")
+    flow.fetch_token(code=code)
     _save(flow.credentials)
     print(f"Signed in. Saved {TOKEN}")
 
