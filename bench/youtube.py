@@ -98,6 +98,7 @@ def upload(run: Path, privacy: str = "private") -> str:
         "url": f"https://youtu.be/{response['id']}",
         "requested_privacy": privacy,
         "actual_privacy": response["status"]["privacyStatus"],
+        "channel": response["snippet"]["channelTitle"],
     }
     done.write_text(json.dumps(result, indent=1))
     return result["url"]

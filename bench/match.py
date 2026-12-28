@@ -112,6 +112,7 @@ def play(specs: list[Spec], seed: int, out: Path, echo=print) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     path = out / "match.jsonl"
     past: list[dict] = []
+    started = datetime.now(UTC).isoformat(timespec="seconds")
     if path.exists():
         events = [json.loads(line) for line in path.read_text().splitlines()]
         if events[0]["players"] != [str(s) for s in specs] or events[0]["seed"] != seed:
@@ -119,6 +120,7 @@ def play(specs: list[Spec], seed: int, out: Path, echo=print) -> dict:
         if events[-1]["type"] == "end":
             return events[-1]
         past = [e for e in events if e["type"] == "decision"]
+        started = events[0]["started"]
         echo(f"resuming after {len(past)} decisions")
 
     # Each seat has its own dice stream, so one side's choices never change the other side's dice.
@@ -139,7 +141,7 @@ def play(specs: list[Spec], seed: int, out: Path, echo=print) -> dict:
             game="cantstop",
             players=[str(x) for x in specs],
             seed=seed,
-            started=datetime.now(UTC).isoformat(timespec="seconds"),
+            started=started,
         )
         while turn <= MAX_TURNS:
             me = s.current

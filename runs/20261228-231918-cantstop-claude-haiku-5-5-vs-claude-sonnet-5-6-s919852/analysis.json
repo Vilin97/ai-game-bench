@@ -1,0 +1,1433 @@
+{
+ "game": "cantstop",
+ "seed": 919852,
+ "started": "2026-12-28T23:19:18+00:00",
+ "winner": 1,
+ "turns": 12,
+ "rollouts": 2000,
+ "players": [
+  {
+   "name": "claude:claude-haiku-5-5",
+   "reported_models": [
+    "claude-haiku-5-5"
+   ],
+   "columns": [],
+   "turns": 6,
+   "decisions": 9,
+   "busts": 0,
+   "expected_busts": 0.01,
+   "mean_risk_taken": 0.0005,
+   "mean_cost": 0.0188,
+   "total_cost": 0.1695,
+   "big_mistakes": 0,
+   "invalid_replies": 0,
+   "forced_moves": 0,
+   "median_seconds": 4.8,
+   "total_seconds": 42.4,
+   "tokens": {
+    "input": 14272,
+    "output": 4882,
+    "reasoning": 4315
+   }
+  },
+  {
+   "name": "claude:claude-sonnet-5-6",
+   "reported_models": [
+    "claude-sonnet-5-6"
+   ],
+   "columns": [
+    2,
+    4,
+    6
+   ],
+   "turns": 6,
+   "decisions": 25,
+   "busts": 0,
+   "expected_busts": 1.08,
+   "mean_risk_taken": 0.0565,
+   "mean_cost": 0.004,
+   "total_cost": 0.0995,
+   "big_mistakes": 0,
+   "invalid_replies": 0,
+   "forced_moves": 0,
+   "median_seconds": 4.45,
+   "total_seconds": 130.0,
+   "tokens": {
+    "input": 38104,
+    "output": 10485,
+    "reasoning": 9149
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    4,
+    3,
+    5,
+    1
+   ],
+   "moves": [
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "risk": 0.0,
+   "option": 2,
+   "then": "roll",
+   "comment": "Columns 6 and 7 are the most likely sums, so this pair gives the best odds of continued progress.",
+   "seconds": 3.73,
+   "usage": {
+    "input": 1472,
+    "output": 416,
+    "reasoning": 360
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.5615,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.5615
+   },
+   "win_a": 0.5615
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    2,
+    2,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     3,
+     6
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "stop",
+   "comment": "Two steps of progress, and it fills my third runner on columns 3, 6 and 7, so I bank it now rather than risk a bust.",
+   "seconds": 4.97,
+   "usage": {
+    "input": 1460,
+    "output": 566,
+    "reasoning": 500
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.5115,
+   "cost": 0.0305,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.542
+   },
+   "win_a": 0.5115
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    2,
+    2,
+    5,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Columns 4 and 6 give a solid base with one runner free, so bust risk is tiny.",
+   "seconds": 2.79,
+   "usage": {
+    "input": 1429,
+    "output": 141,
+    "reasoning": 88
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.4775,
+   "cost": 0.0265,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.504
+   },
+   "win_a": 0.5225
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    4,
+    4,
+    1,
+    5
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Runners on 4, 6 and 8 make busting very unlikely, about 8%, so keep rolling.",
+   "seconds": 3.64,
+   "usage": {
+    "input": 1451,
+    "output": 223,
+    "reasoning": 166
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.5065,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.5065
+   },
+   "win_a": 0.4935
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     4,
+     6
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "roll",
+   "comment": "Runners on 4, 6 and 8 rarely bust, roughly 8% of the time, so keep pushing.",
+   "seconds": 3.18,
+   "usage": {
+    "input": 1407,
+    "output": 216,
+    "reasoning": 157
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.523,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.523
+   },
+   "win_a": 0.477
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    3,
+    3,
+    1,
+    1
+   ],
+   "moves": [
+    [
+     4,
+     4
+    ],
+    [
+     6
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "roll",
+   "comment": "Double step on 4, and runners on 4, 6, 8 rarely bust, so keep rolling.",
+   "seconds": 4.4,
+   "usage": {
+    "input": 1421,
+    "output": 323,
+    "reasoning": 268
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.562,
+   "cost": 0.015,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.577
+   },
+   "win_a": 0.438
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    6,
+    5,
+    4,
+    1
+   ],
+   "moves": [
+    [
+     6
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "stop",
+   "comment": "Banking about a full column's worth of progress beats risking it for a little more.",
+   "seconds": 5.11,
+   "usage": {
+    "input": 1397,
+    "output": 479,
+    "reasoning": 434
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.602,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.602
+   },
+   "win_a": 0.398
+  },
+  {
+   "type": "decision",
+   "turn": 3,
+   "player": 0,
+   "dice": [
+    1,
+    6,
+    6,
+    6
+   ],
+   "moves": [
+    [
+     7,
+     12
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "stop",
+   "comment": "Only option advances two columns, and banking this progress now avoids the risk of busting on a turn with only one runner left.",
+   "seconds": 3.88,
+   "usage": {
+    "input": 1489,
+    "output": 326,
+    "reasoning": 268
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.3885,
+   "cost": 0.043,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.4315
+   },
+   "win_a": 0.3885
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    5,
+    2,
+    1,
+    2
+   ],
+   "moves": [
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Build on columns 4 and 6, and keep rolling since a free runner makes busting very unlikely.",
+   "seconds": 2.91,
+   "usage": {
+    "input": 1498,
+    "output": 147,
+    "reasoning": 92
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.6265,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.6265
+   },
+   "win_a": 0.3735
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    2,
+    5,
+    5,
+    6
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Columns 4, 6 and 8 rarely bust, so I'll lock in that trio and keep pushing.",
+   "seconds": 3.88,
+   "usage": {
+    "input": 1534,
+    "output": 303,
+    "reasoning": 245
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.6615,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.6615
+   },
+   "win_a": 0.3385
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    2,
+    4,
+    6,
+    6
+   ],
+   "moves": [
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "roll",
+   "comment": "Runners on 4, 6 and 8 rarely bust, so I push column 6 and keep rolling.",
+   "seconds": 3.89,
+   "usage": {
+    "input": 1490,
+    "output": 321,
+    "reasoning": 265
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.66,
+   "cost": 0.0155,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.6755
+   },
+   "win_a": 0.34
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    1,
+    2,
+    5,
+    3
+   ],
+   "moves": [
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 4 gains the most, and runners on 4, 6, 8 rarely bust, so keep rolling.",
+   "seconds": 4.77,
+   "usage": {
+    "input": 1514,
+    "output": 452,
+    "reasoning": 394
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.6905,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.6905
+   },
+   "win_a": 0.3095
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    5,
+    4,
+    6,
+    3
+   ],
+   "moves": [
+    [
+     8
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "roll",
+   "comment": "Columns 4, 6 and 8 rarely bust, and column 4 is one step from being claimed.",
+   "seconds": 3.97,
+   "usage": {
+    "input": 1466,
+    "output": 299,
+    "reasoning": 244
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.714,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.714
+   },
+   "win_a": 0.286
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    1,
+    3,
+    2,
+    5
+   ],
+   "moves": [
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0887,
+   "option": 0,
+   "then": "stop",
+   "comment": "Claim column 4 and bank the gains on 6 and 8 before a bust can erase them.",
+   "seconds": 3.2,
+   "usage": {
+    "input": 1514,
+    "output": 174,
+    "reasoning": 122
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.751,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.751
+   },
+   "win_a": 0.249
+  },
+  {
+   "type": "decision",
+   "turn": 5,
+   "player": 0,
+   "dice": [
+    2,
+    1,
+    2,
+    6
+   ],
+   "moves": [
+    [
+     3,
+     8
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Column 7 is uncontested and keeps two runners free, so advancing there is safer than spreading into the opponent's column 8.",
+   "seconds": 3.61,
+   "usage": {
+    "input": 1577,
+    "output": 392,
+    "reasoning": 329
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.284,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.284
+   },
+   "win_a": 0.284
+  },
+  {
+   "type": "decision",
+   "turn": 5,
+   "player": 0,
+   "dice": [
+    6,
+    5,
+    3,
+    6
+   ],
+   "moves": [
+    [
+     8,
+     12
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 0,
+   "then": "stop",
+   "comment": "Option 1 advances column 12 to 2/3, nearly finished, and fills my runners. Stopping now banks the progress safely.",
+   "seconds": 4.98,
+   "usage": {
+    "input": 1591,
+    "output": 670,
+    "reasoning": 605
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.241,
+   "cost": 0.0445,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.2855
+   },
+   "win_a": 0.241
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    1,
+    1,
+    3,
+    5
+   ],
+   "moves": [
+    [
+     2,
+     8
+    ],
+    [
+     6
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Advance column 6 and keep two runners free; too little progress to stop yet.",
+   "seconds": 2.99,
+   "usage": {
+    "input": 1556,
+    "output": 122,
+    "reasoning": 75
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.7775,
+   "cost": 0.032,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.8095
+   },
+   "win_a": 0.2225
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    4,
+    3,
+    4,
+    6
+   ],
+   "moves": [
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Building on my column 8 progress with little at risk so far, so I'll keep rolling.",
+   "seconds": 5.32,
+   "usage": {
+    "input": 1570,
+    "output": 421,
+    "reasoning": 371
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.786,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.786
+   },
+   "win_a": 0.214
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    1,
+    2,
+    6,
+    5
+   ],
+   "moves": [
+    [
+     6,
+     8
+    ]
+   ],
+   "risk": 0.1049,
+   "option": 0,
+   "then": "roll",
+   "comment": "Runners on 6, 8 and 9 rarely bust, so I'll push for more progress.",
+   "seconds": 4.36,
+   "usage": {
+    "input": 1544,
+    "output": 323,
+    "reasoning": 271
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.825,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.825
+   },
+   "win_a": 0.175
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    6,
+    5,
+    5,
+    2
+   ],
+   "moves": [
+    [
+     8
+    ]
+   ],
+   "risk": 0.1049,
+   "option": 0,
+   "then": "roll",
+   "comment": "With runners on 6, 8 and 9, busting is unlikely, so I'll push for more progress.",
+   "seconds": 6.04,
+   "usage": {
+    "input": 1534,
+    "output": 491,
+    "reasoning": 437
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.841,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.841
+   },
+   "win_a": 0.159
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    3,
+    5,
+    2,
+    1
+   ],
+   "moves": [
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.1049,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 6 gets within two of claiming, and with 6, 8, 9 live, busting is unlikely.",
+   "seconds": 6.88,
+   "usage": {
+    "input": 1558,
+    "output": 552,
+    "reasoning": 495
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.856,
+   "cost": 0.006,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.862
+   },
+   "win_a": 0.144
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    4,
+    5,
+    3,
+    4
+   ],
+   "moves": [
+    [
+     8,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.1049,
+   "option": 0,
+   "then": "stop",
+   "comment": "Bank it: columns 6 and 8 will need just 2 and 3 steps, putting victory within easy reach.",
+   "seconds": 6.28,
+   "usage": {
+    "input": 1558,
+    "output": 571,
+    "reasoning": 512
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.9045,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.9045
+   },
+   "win_a": 0.0955
+  },
+  {
+   "type": "decision",
+   "turn": 7,
+   "player": 0,
+   "dice": [
+    4,
+    5,
+    6,
+    4
+   ],
+   "moves": [
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "stop",
+   "comment": "Column 8 is nearly lost to the opponent at 8/11, so I'm advancing fresh columns 9 and 10 instead and banking the progress now.",
+   "seconds": 5.24,
+   "usage": {
+    "input": 1663,
+    "output": 665,
+    "reasoning": 592
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.04,
+   "cost": 0.0385,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0785
+   },
+   "win_a": 0.04
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    4,
+    1,
+    1
+   ],
+   "moves": [
+    [
+     2,
+     8
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 8 is two from done, and with one runner free, the next roll is essentially bust-proof.",
+   "seconds": 6.75,
+   "usage": {
+    "input": 1586,
+    "output": 633,
+    "reasoning": 580
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.9545,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.9545
+   },
+   "win_a": 0.0455
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    2,
+    4,
+    4
+   ],
+   "moves": [
+    [
+     6,
+     8
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 0,
+   "then": "stop",
+   "comment": "Banking leaves 6 and 8 one step from done, so winning next turn is extremely likely.",
+   "seconds": 13.45,
+   "usage": {
+    "input": 1570,
+    "output": 1417,
+    "reasoning": 1364
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.9885,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.9885
+   },
+   "win_a": 0.0115
+  },
+  {
+   "type": "decision",
+   "turn": 9,
+   "player": 0,
+   "dice": [
+    1,
+    3,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     2,
+     7
+    ],
+    [
+     5
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 0,
+   "then": "roll",
+   "comment": "Two advances in columns 2 and 7 build progress efficiently, and the turn's risk is low so far, so I'll keep rolling.",
+   "seconds": 4.8,
+   "usage": {
+    "input": 1646,
+    "output": 547,
+    "reasoning": 481
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.0105,
+   "cost": 0.003,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.0135
+   },
+   "win_a": 0.0105
+  },
+  {
+   "type": "decision",
+   "turn": 9,
+   "player": 0,
+   "dice": [
+    3,
+    5,
+    3,
+    6
+   ],
+   "moves": [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 3,
+   "then": "stop",
+   "comment": "Column 11 starts fresh but is short, and with my last runner placed, banking progress now avoids a risky bust chance.",
+   "seconds": 6.9,
+   "usage": {
+    "input": 1692,
+    "output": 837,
+    "reasoning": 776
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.007,
+   "cost": 0.0065,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0135
+   },
+   "win_a": 0.007
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    5,
+    4,
+    2,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     9
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 2,
+   "then": "roll",
+   "comment": "Column 6 is complete, and one 8 wins the game; busting risk is under one percent.",
+   "seconds": 6.59,
+   "usage": {
+    "input": 1627,
+    "output": 607,
+    "reasoning": 556
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.9935,
+   "cost": 0.002,
+   "best": {
+    "option": 2,
+    "then": "stop",
+    "win": 0.9955
+   },
+   "win_a": 0.0065
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    1,
+    1,
+    4,
+    2
+   ],
+   "moves": [
+    [
+     2
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 6 is ready to claim, and one more roll is nearly risk-free with a shot at winning on 8 or 2.",
+   "seconds": 9.16,
+   "usage": {
+    "input": 1597,
+    "output": 887,
+    "reasoning": 825
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.9955,
+   "cost": 0.002,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.9975
+   },
+   "win_a": 0.0045
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    5,
+    2,
+    2,
+    5
+   ],
+   "moves": [
+    [
+     7,
+     7
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 0,
+   "then": "stop",
+   "comment": "Stopping claims column 6, leaving me just one step on column 8 from winning.",
+   "seconds": 5.32,
+   "usage": {
+    "input": 1591,
+    "output": 428,
+    "reasoning": 380
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.998,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.998
+   },
+   "win_a": 0.002
+  },
+  {
+   "type": "decision",
+   "turn": 11,
+   "player": 0,
+   "dice": [
+    2,
+    6,
+    5,
+    3
+   ],
+   "moves": [
+    [
+     5,
+     11
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 1,
+   "then": "stop",
+   "comment": "Column 7 is my strongest lead, and advancing 7 and 9 saves real progress without placing a third runner.",
+   "seconds": 4.33,
+   "usage": {
+    "input": 1682,
+    "output": 463,
+    "reasoning": 404
+   },
+   "model": "claude-haiku-5-5",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0035,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.0035
+   },
+   "win_a": 0.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "moves": [
+    [
+     10,
+     10
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 8 needs just one step to win, and with two free runners, busting is nearly impossible.",
+   "seconds": 3.67,
+   "usage": {
+    "input": 1544,
+    "output": 164,
+    "reasoning": 112
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 0.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    1,
+    6,
+    3,
+    3
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 0,
+   "then": "roll",
+   "comment": "One step on column 8 wins, a runner stays free, and busting is very unlikely.",
+   "seconds": 6.99,
+   "usage": {
+    "input": 1572,
+    "output": 656,
+    "reasoning": 607
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 0.999,
+   "cost": 0.0005,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.9995
+   },
+   "win_a": 0.001
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    1,
+    2,
+    1,
+    1
+   ],
+   "moves": [
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "risk": 0.0077,
+   "option": 0,
+   "then": "stop",
+   "comment": "Finishing column 2 and stopping claims my third column, which wins the game.",
+   "seconds": 4.45,
+   "usage": {
+    "input": 1576,
+    "output": 135,
+    "reasoning": 89
+   },
+   "model": "claude-sonnet-5-6",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 0.0
+  }
+ ]
+}

@@ -37,9 +37,9 @@ def test_outage_stops_the_match_and_resume_matches_uninterrupted_play(tmp_path, 
     specs = [Spec("claude", "x"), Spec("baseline", "rule28")]
     with pytest.raises(ProviderError):
         match.play(specs, 3, tmp_path / "a", echo=lambda *_: None)
-    before = (tmp_path / "a/match.jsonl").read_text().splitlines()[1:]
+    before = (tmp_path / "a/match.jsonl").read_text().splitlines()
     match.play(specs, 3, tmp_path / "a", echo=lambda *_: None)
-    after = (tmp_path / "a/match.jsonl").read_text().splitlines()[1:]
+    after = (tmp_path / "a/match.jsonl").read_text().splitlines()
     assert after[: len(before)] == before and json.loads(after[-1])["type"] == "end"
 
 
