@@ -53,7 +53,8 @@ uv run bench check
 Tokens are stored in `~/.config/ai-game-bench`, never in this repo.
 
 **Claude:** run `./scripts/claude_token.sh` once and approve in the browser. It creates a long-lived subscription
-token, tests it and saves it.
+token, tests it and saves it. To use a machine that is already logged in instead, write its SSH name to
+`~/.config/ai-game-bench/claude_host`. Its login stays on that machine; only prompts and answers travel.
 
 **YouTube:**
 

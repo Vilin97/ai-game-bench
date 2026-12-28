@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import shlex
 import subprocess
 import tempfile
 import time
@@ -77,10 +78,18 @@ def _run(cmd: list[str], stdin: str, timeout: float, env: dict[str, str] | None 
     return p.stdout, time.monotonic() - start
 
 
+def over_ssh(host: str, cmd: list[str], timeout: float) -> list[str]:
+    """Run `cmd` on `host`, in a folder of its own, with the prompt still arriving on stdin."""
+    remote = f'export PATH="$HOME/.local/bin:$PATH"; d="$HOME/.cache/ai-game-bench"; mkdir -p "$d" && cd "$d" && '
+    remote += f"exec timeout {timeout:.0f} {shlex.join(cmd)}"
+    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, f"bash -c {shlex.quote(remote)}"]
+
+
 def ask_claude(spec: Spec, system: str, prompt: str, timeout: float) -> Reply:
     env = _env()
-    token_file = CONFIG_DIR / "claude.env"
-    if token_file.exists():
+    # Claude runs here with a saved token, or on another machine that is already logged in.
+    host_file, token_file = CONFIG_DIR / "claude_host", CONFIG_DIR / "claude.env"
+    if not host_file.exists() and token_file.exists():
         key, _, value = token_file.read_text().strip().partition("=")
         env[key] = value
     cmd = ["claude", "-p", "--model", spec.model, "--system-prompt", system, "--tools", ""]
@@ -88,6 +97,8 @@ def ask_claude(spec: Spec, system: str, prompt: str, timeout: float) -> Reply:
     cmd += ["--no-session-persistence", "--output-format", "json"]
     if spec.effort:
         cmd += ["--effort", spec.effort]
+    if host_file.exists():
+        cmd = over_ssh(host_file.read_text().strip(), cmd, timeout)
     out, seconds = _run(cmd, prompt, timeout, env)
     data = json.loads(out[out.index("{") :])
     if data.get("is_error"):
