@@ -21,8 +21,8 @@ def metadata(run: Path, privacy: str) -> dict:
     description = f"""{A} plays {B} at Can't Stop, the push-your-luck dice game: roll four dice, climb the columns, \
 and stop before you bust. First to finish three columns wins.
 
-Every move and every comment on screen was written by the models during the match. Neither had tools, memory \
-between moves, or human help. The board is a recording of the match log with the waiting time cut out.
+Every move and every comment on screen was written by the models during the match. Each saw only the board \
+and a short summary of recent turns, with no tools and no human help. The board is a recording of the match log with the waiting time cut out.
 
 Win chances are estimates from {a["rollouts"]} simulated play-outs per option. One game is mostly luck and does \
 not show which model is better.

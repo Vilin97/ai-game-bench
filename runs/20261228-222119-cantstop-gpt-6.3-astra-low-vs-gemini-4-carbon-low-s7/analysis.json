@@ -1,0 +1,2814 @@
+{
+ "game": "cantstop",
+ "seed": 7,
+ "started": "2026-12-28T22:21:19+00:00",
+ "winner": 0,
+ "turns": 15,
+ "rollouts": 2000,
+ "players": [
+  {
+   "name": "codex:gpt-6.3-astra@low",
+   "reported_models": [],
+   "columns": [
+    2,
+    6,
+    7
+   ],
+   "turns": 8,
+   "decisions": 30,
+   "busts": 2,
+   "expected_busts": 1.62,
+   "mean_risk_taken": 0.0664,
+   "mean_cost": 0.007,
+   "total_cost": 0.2095,
+   "big_mistakes": 0,
+   "invalid_replies": 0,
+   "forced_moves": 0,
+   "median_seconds": 6.25,
+   "total_seconds": 217.2,
+   "tokens": {
+    "input": 419188,
+    "output": 1766,
+    "reasoning": 739
+   }
+  },
+  {
+   "name": "agy:gemini-4-carbon-low",
+   "reported_models": [],
+   "columns": [
+    8
+   ],
+   "turns": 7,
+   "decisions": 35,
+   "busts": 5,
+   "expected_busts": 2.82,
+   "mean_risk_taken": 0.0847,
+   "mean_cost": 0.0021,
+   "total_cost": 0.0745,
+   "big_mistakes": 0,
+   "invalid_replies": 0,
+   "forced_moves": 0,
+   "median_seconds": 5.23,
+   "total_seconds": 197.7,
+   "tokens": {
+    "input": 316709,
+    "output": 1386,
+    "reasoning": 0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    4,
+    3,
+    4,
+    4
+   ],
+   "moves": [
+    [
+     7,
+     8
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "roll",
+   "comment": "Seven and eight are strong columns, and our free runner guarantees the next roll is safe.",
+   "seconds": 6.4,
+   "usage": {
+    "input": 13966,
+    "output": 34,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.564,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.564
+   },
+   "win_a": 0.564
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    1,
+    5,
+    4,
+    2
+   ],
+   "moves": [
+    [
+     3
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0,
+   "option": 2,
+   "then": "roll",
+   "comment": "Doubling six gives us the three most common sums and excellent odds of advancing again.",
+   "seconds": 5.91,
+   "usage": {
+    "input": 14031,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.568,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.568
+   },
+   "win_a": 0.568
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    3,
+    2,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     6,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "Double six gives us two steps, and our three central runners make another roll favorable.",
+   "seconds": 5.4,
+   "usage": {
+    "input": 13987,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.5825,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.5825
+   },
+   "win_a": 0.5825
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    3,
+    1,
+    4,
+    1
+   ],
+   "moves": [
+    [
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "With runners on the three most common sums, the odds favor rolling again.",
+   "seconds": 6.53,
+   "usage": {
+    "input": 13972,
+    "output": 45,
+    "reasoning": 12
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.591,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.591
+   },
+   "win_a": 0.591
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    4,
+    2,
+    5,
+    5
+   ],
+   "moves": [
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "Push six closer to victory and keep rolling with the three most likely sums covered.",
+   "seconds": 6.93,
+   "usage": {
+    "input": 13987,
+    "output": 48,
+    "reasoning": 14
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.5845,
+   "cost": 0.036,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.6205
+   },
+   "win_a": 0.5845
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    5,
+    1,
+    2,
+    5
+   ],
+   "moves": [
+    [
+     6,
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "Six, seven, and eight give us excellent odds of advancing again, so let's keep pushing.",
+   "seconds": 7.27,
+   "usage": {
+    "input": 13979,
+    "output": 65,
+    "reasoning": 28
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.629,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.629
+   },
+   "win_a": 0.629
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    3,
+    4,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "Six and eight gain ground, and our three strongest rolling columns make another roll worthwhile.",
+   "seconds": 15.91,
+   "usage": {
+    "input": 13996,
+    "output": 226,
+    "reasoning": 191
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.632,
+   "cost": 0.008,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.64
+   },
+   "win_a": 0.632
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    3,
+    3,
+    2,
+    4
+   ],
+   "moves": [
+    [
+     6,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 0,
+   "then": "roll",
+   "comment": "Double six puts us two steps from claiming the column, and our three runners give excellent odds of advancing.",
+   "seconds": 17.47,
+   "usage": {
+    "input": 13987,
+    "output": 241,
+    "reasoning": 202
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.633,
+   "cost": 0.016,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.649
+   },
+   "win_a": 0.633
+  },
+  {
+   "type": "decision",
+   "turn": 1,
+   "player": 0,
+   "dice": [
+    2,
+    1,
+    3,
+    6
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0802,
+   "option": 1,
+   "then": "stop",
+   "comment": "I'll bank 15 steps, including a strong lead on six, and build up eight.",
+   "seconds": 12.48,
+   "usage": {
+    "input": 13987,
+    "output": 196,
+    "reasoning": 160
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.669,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 0.669
+   },
+   "win_a": 0.669
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    4,
+    5,
+    1,
+    6
+   ],
+   "moves": [
+    [
+     5,
+     11
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "risk": 0.0,
+   "option": 2,
+   "then": "roll",
+   "comment": "Start strong on high-frequency columns 7 and 9 while avoiding column 6 where opponent leads heavily.",
+   "seconds": 6.88,
+   "usage": {
+    "input": 12236,
+    "output": 39,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.3395,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.3395
+   },
+   "win_a": 0.6605
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    5,
+    3,
+    5,
+    5
+   ],
+   "moves": [
+    [
+     8
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "roll",
+   "comment": "7-8-9 is the safest combination to roll extensively and catch up.",
+   "seconds": 5.66,
+   "usage": {
+    "input": 12195,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.3395,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.3395
+   },
+   "win_a": 0.6605
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    3,
+    4,
+    6,
+    3
+   ],
+   "moves": [
+    [
+     7,
+     9
+    ]
+   ],
+   "risk": 0.1134,
+   "option": 0,
+   "then": "roll",
+   "comment": "Strong 7-8-9 combo with minimal progress risked; keep rolling to catch up.",
+   "seconds": 5.89,
+   "usage": {
+    "input": 12181,
+    "output": 36,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.348,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.348
+   },
+   "win_a": 0.652
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    3,
+    6,
+    5,
+    4
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "risk": 0.1134,
+   "option": 2,
+   "then": "roll",
+   "comment": "Doubling up on column 9 maximizes progress while columns 7, 8, and 9 remain very safe to roll.",
+   "seconds": 7.64,
+   "usage": {
+    "input": 2082,
+    "output": 43,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.3425,
+   "cost": 0.0285,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.371
+   },
+   "win_a": 0.6575
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    5,
+    3,
+    3,
+    1
+   ],
+   "moves": [
+    [
+     8
+    ]
+   ],
+   "risk": 0.1134,
+   "option": 0,
+   "then": "roll",
+   "comment": "With strong columns 7, 8, and 9 active and modest progress so far, the odds strongly favor rolling again.",
+   "seconds": 4.98,
+   "usage": {
+    "input": 12168,
+    "output": 43,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.379,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.379
+   },
+   "win_a": 0.621
+  },
+  {
+   "type": "decision",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "moves": [
+    [
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.1134,
+   "option": 0,
+   "then": "roll",
+   "comment": "Advancing two strong columns at once gives more value, and 7-8-9 is safe enough to keep rolling.",
+   "seconds": 6.5,
+   "usage": {
+    "input": 12200,
+    "output": 42,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.417,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.417
+   },
+   "win_a": 0.583
+  },
+  {
+   "type": "bust",
+   "turn": 2,
+   "player": 1,
+   "dice": [
+    1,
+    4,
+    1,
+    2
+   ],
+   "risk": 0.1134,
+   "lost": {
+    "7": 3,
+    "9": 4,
+    "8": 3
+   },
+   "win": 0.2535,
+   "win_a": 0.7465
+  },
+  {
+   "type": "decision",
+   "turn": 3,
+   "player": 0,
+   "dice": [
+    1,
+    5,
+    1,
+    3
+   ],
+   "moves": [
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 2 is short, and advancing 8 keeps us building toward three wins with a runner still free.",
+   "seconds": 6.79,
+   "usage": {
+    "input": 14031,
+    "output": 57,
+    "reasoning": 17
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.7595,
+   "cost": 0.009,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.7685
+   },
+   "win_a": 0.7595
+  },
+  {
+   "type": "decision",
+   "turn": 3,
+   "player": 0,
+   "dice": [
+    4,
+    6,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "roll",
+   "comment": "Pairing 7 and 8 gives us strong odds of staying alive while building two promising columns.",
+   "seconds": 6.6,
+   "usage": {
+    "input": 14051,
+    "output": 52,
+    "reasoning": 14
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.765,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.765
+   },
+   "win_a": 0.765
+  },
+  {
+   "type": "decision",
+   "turn": 3,
+   "player": 0,
+   "dice": [
+    3,
+    6,
+    1,
+    1
+   ],
+   "moves": [
+    [
+     2
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.1096,
+   "option": 0,
+   "then": "stop",
+   "comment": "Banking two steps on the rare 2 puts us just one step from claiming it.",
+   "seconds": 8.35,
+   "usage": {
+    "input": 14026,
+    "output": 63,
+    "reasoning": 27
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.796,
+   "cost": 0.0135,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.8095
+   },
+   "win_a": 0.796
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    1,
+    5,
+    2,
+    4
+   ],
+   "moves": [
+    [
+     3,
+     9
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Start strong central columns 5 and 7 while column 6 is nearly lost, keeping a free runner.",
+   "seconds": 7.43,
+   "usage": {
+    "input": 2135,
+    "output": 39,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.196,
+   "cost": 0.005,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.201
+   },
+   "win_a": 0.804
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    3,
+    1,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     2,
+     7
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "risk": 0.0,
+   "option": 1,
+   "then": "roll",
+   "comment": "Columns 4, 5, and 7 give strong rolling odds so we can push hard to catch up.",
+   "seconds": 5.13,
+   "usage": {
+    "input": 12250,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.18,
+   "cost": 0.026,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.206
+   },
+   "win_a": 0.82
+  },
+  {
+   "type": "decision",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    4,
+    1,
+    3,
+    6
+   ],
+   "moves": [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "risk": 0.152,
+   "option": 2,
+   "then": "roll",
+   "comment": "Double advance on column 7 contests the opponent while keeping strong 4-5-7 survival odds to press hard behind.",
+   "seconds": 5.75,
+   "usage": {
+    "input": 12242,
+    "output": 42,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.1945,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.1945
+   },
+   "win_a": 0.8055
+  },
+  {
+   "type": "bust",
+   "turn": 4,
+   "player": 1,
+   "dice": [
+    4,
+    6,
+    4,
+    6
+   ],
+   "risk": 0.152,
+   "lost": {
+    "5": 2,
+    "7": 3,
+    "4": 1
+   },
+   "win": 0.135,
+   "win_a": 0.865
+  },
+  {
+   "type": "decision",
+   "turn": 5,
+   "player": 0,
+   "dice": [
+    1,
+    1,
+    6,
+    2
+   ],
+   "moves": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "risk": 0.0,
+   "option": 0,
+   "then": "roll",
+   "comment": "Column 2 is ready to claim, and our free runner guarantees another safe roll.",
+   "seconds": 6.35,
+   "usage": {
+    "input": 14069,
+    "output": 43,
+    "reasoning": 8
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.87,
+   "cost": 0.046,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.916
+   },
+   "win_a": 0.87
+  },
+  {
+   "type": "decision",
+   "turn": 5,
+   "player": 0,
+   "dice": [
+    5,
+    1,
+    4,
+    5
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "stop",
+   "comment": "Claiming column 2 and leaving column 6 one step from victory locks in a commanding lead.",
+   "seconds": 6.15,
+   "usage": {
+    "input": 14097,
+    "output": 36,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.901,
+   "cost": 0.0165,
+   "best": {
+    "option": 2,
+    "then": "stop",
+    "win": 0.9175
+   },
+   "win_a": 0.901
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    5,
+    5,
+    2,
+    4
+   ],
+   "moves": [
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Avoid wasting a runner on column 6 at 10/11; push strong columns 7 and 9 with one runner free.",
+   "seconds": 7.23,
+   "usage": {
+    "input": 12275,
+    "output": 46,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0905,
+   "cost": 0.0105,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.101
+   },
+   "win_a": 0.9095
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    4,
+    3,
+    6,
+    4
+   ],
+   "moves": [
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Adding column 8 with 7 and 9 maximizes hit odds so we can push hard to catch up.",
+   "seconds": 5.76,
+   "usage": {
+    "input": 2097,
+    "output": 39,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.089,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.089
+   },
+   "win_a": 0.911
+  },
+  {
+   "type": "decision",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    4,
+    3,
+    6,
+    5
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "risk": 0.1134,
+   "option": 2,
+   "then": "roll",
+   "comment": "Double advancement on column 9 gives strong progress while 7, 8, 9 remains very safe to keep rolling.",
+   "seconds": 4.57,
+   "usage": {
+    "input": 2097,
+    "output": 42,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.1045,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.1045
+   },
+   "win_a": 0.8955
+  },
+  {
+   "type": "bust",
+   "turn": 6,
+   "player": 1,
+   "dice": [
+    6,
+    5,
+    5,
+    6
+   ],
+   "risk": 0.1134,
+   "lost": {
+    "7": 1,
+    "9": 4,
+    "8": 1
+   },
+   "win": 0.073,
+   "win_a": 0.927
+  },
+  {
+   "type": "decision",
+   "turn": 7,
+   "player": 0,
+   "dice": [
+    5,
+    6,
+    2,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     11
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 2,
+   "then": "roll",
+   "comment": "Double sevens give us two steps while keeping runners available for six and eight.",
+   "seconds": 7.19,
+   "usage": {
+    "input": 14113,
+    "output": 63,
+    "reasoning": 29
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9435,
+   "cost": 0.0445,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 0.988
+   },
+   "win_a": 0.9435
+  },
+  {
+   "type": "decision",
+   "turn": 7,
+   "player": 0,
+   "dice": [
+    4,
+    1,
+    3,
+    1
+   ],
+   "moves": [
+    [
+     4,
+     5
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Advance seven while keeping two runners free to finish six and push eight.",
+   "seconds": 6.03,
+   "usage": {
+    "input": 14092,
+    "output": 30,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9455,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.9455
+   },
+   "win_a": 0.9455
+  },
+  {
+   "type": "decision",
+   "turn": 7,
+   "player": 0,
+   "dice": [
+    4,
+    6,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     5,
+     10
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "roll",
+   "comment": "Advancing 7 and 8 keeps a runner free to finish column 6 on the next roll.",
+   "seconds": 5.72,
+   "usage": {
+    "input": 14105,
+    "output": 37,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9535,
+   "cost": 0.0175,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 0.971
+   },
+   "win_a": 0.9535
+  },
+  {
+   "type": "decision",
+   "turn": 7,
+   "player": 0,
+   "dice": [
+    1,
+    1,
+    5,
+    4
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0008,
+   "option": 1,
+   "then": "stop",
+   "comment": "Claiming column 6 puts me one column from victory and banks my gains on 7 and 8.",
+   "seconds": 5.93,
+   "usage": {
+    "input": 14107,
+    "output": 38,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.997,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 0.997
+   },
+   "win_a": 0.997
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    2,
+    2,
+    2
+   ],
+   "moves": [
+    [
+     4
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Only one legal move and two runners remain free, so rolling again is completely risk-free aside from closed columns.",
+   "seconds": 5.87,
+   "usage": {
+    "input": 12229,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0055,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0055
+   },
+   "win_a": 0.9945
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    1,
+    5,
+    6,
+    2
+   ],
+   "moves": [
+    [
+     3,
+     11
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 1,
+   "then": "roll",
+   "comment": "Advancing two steps on 7 builds high-probability survival while keeping a free runner to catch up.",
+   "seconds": 7.28,
+   "usage": {
+    "input": 12280,
+    "output": 38,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.007,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.007
+   },
+   "win_a": 0.993
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    2,
+    1,
+    1,
+    2
+   ],
+   "moves": [
+    [
+     3,
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 1,
+   "then": "roll",
+   "comment": "Advance column 4 to keep a runner free while desperately pushing to catch up.",
+   "seconds": 5.97,
+   "usage": {
+    "input": 2062,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0065,
+   "cost": 0.0015,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.008
+   },
+   "win_a": 0.9935
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    2,
+    4,
+    5
+   ],
+   "moves": [
+    [
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Option 1 locks in strong 4-7-8 columns, and being way behind demands pushing hard now.",
+   "seconds": 4.61,
+   "usage": {
+    "input": 2070,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.01,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.01
+   },
+   "win_a": 0.99
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    5,
+    5,
+    3
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Desperately behind, so we push column 7 and keep rolling with safe 4-7-8 runners.",
+   "seconds": 5.17,
+   "usage": {
+    "input": 2048,
+    "output": 41,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.016,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.016
+   },
+   "win_a": 0.984
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    6,
+    3,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     7
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Opponent is one column from winning with huge leads on 7 and 8, so we must push aggressively.",
+   "seconds": 5.3,
+   "usage": {
+    "input": 12248,
+    "output": 39,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.017,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.017
+   },
+   "win_a": 0.983
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    6,
+    1,
+    6,
+    2
+   ],
+   "moves": [
+    [
+     7,
+     8
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Opponent is one column from winning on 7 or 8, so we must push aggressively with strong 4-7-8 runners.",
+   "seconds": 6.05,
+   "usage": {
+    "input": 2057,
+    "output": 45,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.02,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.02
+   },
+   "win_a": 0.98
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    5,
+    3,
+    5,
+    3
+   ],
+   "moves": [
+    [
+     8,
+     8
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Opponent has two columns and leads 7 and 8; we must keep rolling to contest them or lose soon.",
+   "seconds": 5.17,
+   "usage": {
+    "input": 12240,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.027,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.027
+   },
+   "win_a": 0.973
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "moves": [
+    [
+     7,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Opponent is one turn from winning; we must take double sevens and keep pushing.",
+   "seconds": 4.5,
+   "usage": {
+    "input": 12264,
+    "output": 34,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.039,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.039
+   },
+   "win_a": 0.961
+  },
+  {
+   "type": "decision",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    4,
+    2,
+    2,
+    3
+   ],
+   "moves": [
+    [
+     4,
+     7
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Opponent has two columns and leads 7 and 8; we have huge progress to bank, wait\u2014must push or stop?",
+   "seconds": 5.06,
+   "usage": {
+    "input": 12253,
+    "output": 44,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.053,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.053
+   },
+   "win_a": 0.947
+  },
+  {
+   "type": "bust",
+   "turn": 8,
+   "player": 1,
+   "dice": [
+    1,
+    1,
+    4,
+    2
+   ],
+   "risk": 0.0972,
+   "lost": {
+    "4": 3,
+    "7": 9,
+    "8": 4
+   },
+   "win": 0.0015,
+   "win_a": 0.9985
+  },
+  {
+   "type": "decision",
+   "turn": 9,
+   "player": 0,
+   "dice": [
+    5,
+    6,
+    4,
+    3
+   ],
+   "moves": [
+    [
+     7,
+     11
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Seven is the most likely sum, and finishing it wins the game.",
+   "seconds": 6.3,
+   "usage": {
+    "input": 12895,
+    "output": 30,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9995,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.9995
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 9,
+   "player": 0,
+   "dice": [
+    4,
+    4,
+    5,
+    2
+   ],
+   "moves": [
+    [
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Seven and eight are both likely rolls, and finishing either wins the game.",
+   "seconds": 6.03,
+   "usage": {
+    "input": 14092,
+    "output": 31,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 9,
+   "player": 0,
+   "dice": [
+    6,
+    2,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.135,
+   "option": 0,
+   "then": "stop",
+   "comment": "Banking these gains puts me just two steps from victory with a commanding lead.",
+   "seconds": 5.98,
+   "usage": {
+    "input": 14088,
+    "output": 32,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9995,
+   "cost": 0.0005,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    3,
+    2,
+    2,
+    4
+   ],
+   "moves": [
+    [
+     4,
+     7
+    ],
+    [
+     5
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Start strong on high-frequency column 7 and column 4, rolling aggressively to race back into contention.",
+   "seconds": 5.08,
+   "usage": {
+    "input": 12266,
+    "output": 39,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    3,
+    4,
+    1,
+    4
+   ],
+   "moves": [
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Adding high-probability column 8 gives the safest trio with 7 and 4 to push against opponent's lead.",
+   "seconds": 5.89,
+   "usage": {
+    "input": 2092,
+    "output": 42,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0005,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0005
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    1,
+    4,
+    4,
+    2
+   ],
+   "moves": [
+    [
+     8
+    ]
+   ],
+   "risk": 0.0972,
+   "option": 0,
+   "then": "roll",
+   "comment": "Way behind with the opponent two steps from winning on 7, so we must push aggressively on 4, 7, 8.",
+   "seconds": 9.26,
+   "usage": {
+    "input": 2073,
+    "output": 45,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0005,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.0005
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "bust",
+   "turn": 10,
+   "player": 1,
+   "dice": [
+    3,
+    6,
+    6,
+    6
+   ],
+   "risk": 0.0972,
+   "lost": {
+    "4": 2,
+    "7": 1,
+    "8": 2
+   },
+   "win": 0.0,
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 11,
+   "player": 0,
+   "dice": [
+    2,
+    3,
+    3,
+    5
+   ],
+   "moves": [
+    [
+     5,
+     8
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 1,
+   "then": "roll",
+   "comment": "One more seven wins the game, and I still have two free runners.",
+   "seconds": 5.89,
+   "usage": {
+    "input": 14082,
+    "output": 31,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 11,
+   "player": 0,
+   "dice": [
+    4,
+    1,
+    2,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     5
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "One more seven wins the game, so I\u2019m rolling again.",
+   "seconds": 5.6,
+   "usage": {
+    "input": 14068,
+    "output": 29,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 11,
+   "player": 0,
+   "dice": [
+    1,
+    4,
+    4,
+    1
+   ],
+   "moves": [
+    [
+     5,
+     5
+    ]
+   ],
+   "risk": 0.213,
+   "option": 0,
+   "then": "roll",
+   "comment": "One more seven wins the game, and we have a commanding lead if we bust.",
+   "seconds": 5.79,
+   "usage": {
+    "input": 12854,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "bust",
+   "turn": 11,
+   "player": 0,
+   "dice": [
+    4,
+    4,
+    4,
+    6
+   ],
+   "risk": 0.213,
+   "lost": {
+    "7": 12,
+    "3": 1,
+    "5": 3
+   },
+   "win": 0.9995,
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    3,
+    3,
+    5,
+    1
+   ],
+   "moves": [
+    [
+     4,
+     8
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "With one runner still free and way behind, rolling again is mandatory.",
+   "seconds": 4.9,
+   "usage": {
+    "input": 12231,
+    "output": 31,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    3,
+    6,
+    2,
+    5
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 2,
+   "then": "roll",
+   "comment": "Double advance on 8 keeps a runner free while chasing the opponent desperately.",
+   "seconds": 5.3,
+   "usage": {
+    "input": 12298,
+    "output": 32,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0005,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.0005
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    4,
+    2,
+    1,
+    6
+   ],
+   "moves": [
+    [
+     3
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     7
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 1,
+   "then": "roll",
+   "comment": "Opponent is two steps from winning on 7, so I take double value on 5 and 8 and press hard.",
+   "seconds": 5.21,
+   "usage": {
+    "input": 12296,
+    "output": 42,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0005,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 0.0005
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    5,
+    4,
+    2,
+    3
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.1543,
+   "option": 1,
+   "then": "roll",
+   "comment": "Opponent is two steps from winning on column 7, so we must push aggressively on column 8.",
+   "seconds": 4.58,
+   "usage": {
+    "input": 12244,
+    "output": 38,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0005,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0005
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    3,
+    5,
+    1,
+    1
+   ],
+   "moves": [
+    [
+     4
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.1543,
+   "option": 1,
+   "then": "roll",
+   "comment": "Opponent has two columns and is near winning on 7 and 8; we must push to win right now.",
+   "seconds": 4.84,
+   "usage": {
+    "input": 12249,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "moves": [
+    [
+     5
+    ],
+    [
+     8
+    ]
+   ],
+   "risk": 0.1543,
+   "option": 1,
+   "then": "roll",
+   "comment": "Opponent has 2 columns and is at 11/13 on 7, so we must push to claim 8.",
+   "seconds": 4.41,
+   "usage": {
+    "input": 12255,
+    "output": 44,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0005,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 0.0005
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 12,
+   "player": 1,
+   "dice": [
+    4,
+    3,
+    6,
+    4
+   ],
+   "moves": [
+    [
+     8
+    ]
+   ],
+   "risk": 0.1543,
+   "option": 0,
+   "then": "stop",
+   "comment": "Opponent is two steps from winning on 7, so I must bank my huge progress on 8 right now.",
+   "seconds": 4.48,
+   "usage": {
+    "input": 12236,
+    "output": 40,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 13,
+   "player": 0,
+   "dice": [
+    6,
+    3,
+    2,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 2,
+   "then": "roll",
+   "comment": "One more seven wins the game, and we still have a free runner to reduce bust risk.",
+   "seconds": 5.48,
+   "usage": {
+    "input": 14119,
+    "output": 35,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 13,
+   "player": 0,
+   "dice": [
+    1,
+    1,
+    2,
+    4
+   ],
+   "moves": [
+    [
+     3,
+     5
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "One more seven wins the game, and we have little to lose by rolling again.",
+   "seconds": 8.18,
+   "usage": {
+    "input": 14071,
+    "output": 72,
+    "reasoning": 37
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9985,
+   "cost": 0.0015,
+   "best": {
+    "option": 0,
+    "then": "stop",
+    "win": 1.0
+   },
+   "win_a": 0.9985
+  },
+  {
+   "type": "bust",
+   "turn": 13,
+   "player": 0,
+   "dice": [
+    5,
+    6,
+    6,
+    6
+   ],
+   "risk": 0.213,
+   "lost": {
+    "5": 2,
+    "7": 12,
+    "3": 1
+   },
+   "win": 0.999,
+   "win_a": 0.999
+  },
+  {
+   "type": "decision",
+   "turn": 14,
+   "player": 1,
+   "dice": [
+    4,
+    5,
+    6,
+    4
+   ],
+   "moves": [
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 0,
+   "then": "roll",
+   "comment": "Push column 8 toward claiming while keeping a runner free to safely roll again.",
+   "seconds": 5.01,
+   "usage": {
+    "input": 12243,
+    "output": 33,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0005,
+   "cost": 0.0005,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 0.001
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 14,
+   "player": 1,
+   "dice": [
+    6,
+    1,
+    4,
+    2
+   ],
+   "moves": [
+    [
+     3
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     7
+    ],
+    [
+     10
+    ]
+   ],
+   "risk": 0.0046,
+   "option": 1,
+   "then": "roll",
+   "comment": "Opponent is two steps from winning on 7, so I must push aggressively with 5, 8, and 11.",
+   "seconds": 5.12,
+   "usage": {
+    "input": 2081,
+    "output": 44,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0005,
+   "cost": 0.001,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.0015
+   },
+   "win_a": 0.9995
+  },
+  {
+   "type": "decision",
+   "turn": 14,
+   "player": 1,
+   "dice": [
+    6,
+    4,
+    1,
+    2
+   ],
+   "moves": [
+    [
+     5,
+     8
+    ]
+   ],
+   "risk": 0.1736,
+   "option": 0,
+   "then": "stop",
+   "comment": "Locking in column 8 now eliminates opponent progress there, though column 7 remains an urgent threat.",
+   "seconds": 5.23,
+   "usage": {
+    "input": 12236,
+    "output": 38,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.0015,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.0015
+   },
+   "win_a": 0.9985
+  },
+  {
+   "type": "decision",
+   "turn": 15,
+   "player": 0,
+   "dice": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "risk": 0.0116,
+   "option": 1,
+   "then": "roll",
+   "comment": "Keeping two runners free gives me more flexibility to chase the winning column 7.",
+   "seconds": 5.89,
+   "usage": {
+    "input": 14078,
+    "output": 32,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.9965,
+   "cost": 0.0005,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 0.997
+   },
+   "win_a": 0.9965
+  },
+  {
+   "type": "decision",
+   "turn": 15,
+   "player": 0,
+   "dice": [
+    2,
+    6,
+    3,
+    1
+   ],
+   "moves": [
+    [
+     3,
+     9
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "risk": 0.0116,
+   "option": 2,
+   "then": "roll",
+   "comment": "One more seven wins the game, and we still have a free runner to reduce bust risk.",
+   "seconds": 6.62,
+   "usage": {
+    "input": 14109,
+    "output": 35,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 0.999,
+   "cost": 0.0,
+   "best": {
+    "option": 2,
+    "then": "roll",
+    "win": 0.999
+   },
+   "win_a": 0.999
+  },
+  {
+   "type": "decision",
+   "turn": 15,
+   "player": 0,
+   "dice": [
+    4,
+    6,
+    4,
+    4
+   ],
+   "moves": [
+    [
+     10
+    ]
+   ],
+   "risk": 0.0116,
+   "option": 0,
+   "then": "roll",
+   "comment": "One more seven wins the game, and the opponent is still far from claiming two more columns.",
+   "seconds": 6.21,
+   "usage": {
+    "input": 14058,
+    "output": 35,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 0,
+    "then": "roll",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  },
+  {
+   "type": "decision",
+   "turn": 15,
+   "player": 0,
+   "dice": [
+    4,
+    3,
+    6,
+    2
+   ],
+   "moves": [
+    [
+     5,
+     10
+    ],
+    [
+     7
+    ]
+   ],
+   "risk": 0.1073,
+   "option": 1,
+   "then": "stop",
+   "comment": "Claiming column 7 gives us our third column and wins the game!",
+   "seconds": 5.81,
+   "usage": {
+    "input": 14091,
+    "output": 31,
+    "reasoning": 0
+   },
+   "model": "",
+   "rejected": [],
+   "win": 1.0,
+   "cost": 0.0,
+   "best": {
+    "option": 1,
+    "then": "stop",
+    "win": 1.0
+   },
+   "win_a": 1.0
+  }
+ ]
+}
