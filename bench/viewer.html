@@ -1,0 +1,266 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Match replay</title>
+<style>
+  :root {
+    --surface: #191919; --panel: #222222; --cell: #2e2e2e; --line: #3d3d3d;
+    --text: #efefef; --muted: #9c9c9c; --a: #338ced; --b: #e76624; --bad: #dc3c3d;
+  }
+  html, body { margin: 0; background: var(--surface); }
+  svg { display: block; width: 1920px; height: 1080px; font-family: "Ubuntu Sans", "Ubuntu", "Noto Sans", system-ui, sans-serif; }
+  text { fill: var(--text); }
+  .muted { fill: var(--muted); }
+  .mid { text-anchor: middle; }
+  .end { text-anchor: end; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+<svg id="stage" viewBox="0 0 1920 1080"></svg>
+<script>
+"use strict";
+const HEIGHT = {2:3,3:5,4:7,5:9,6:11,7:13,8:11,9:9,10:7,11:5,12:3};
+const COLS = Object.keys(HEIGHT).map(Number);
+const COLOR = ["var(--a)", "var(--b)"];
+const INTRO = 4, OUTRO = 12;
+const PIPS = {1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],
+  5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+let M, SCENES, TOTAL, last = "";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const pct = x => Math.round(x * 100) + "%";
+const clone = s => ({claimed: {...s.claimed}, saved: s.saved.map(p => ({...p})), runners: {...s.runners}});
+
+function wrap(text, width) {
+  const lines = []; let line = "";
+  for (const word of text.split(" ")) {
+    if (line && (line + " " + word).length > width) { lines.push(line); line = word; }
+    else line = line ? line + " " + word : word;
+  }
+  return line ? [...lines, line] : lines;
+}
+
+// Turn the analysed match into scenes with start times and board states.
+function load(match) {
+  M = match; SCENES = [];
+  let s = {claimed: {}, saved: [{}, {}], runners: {}}, t = INTRO;
+  const stats = [0, 1].map(() => ({busts: 0, decisions: 0, seconds: 0, tokens: 0}));
+  M.steps.forEach((e, i) => {
+    const p = e.player, before = clone(s), stat = stats[p];
+    let hold = 1.5, after = s, rest;
+    if (e.type === "decision") {
+      for (const c of e.moves[e.option]) s.runners[c] = (s.runners[c] ?? s.saved[p][c] ?? 0) + 1;
+      after = clone(s);
+      stat.decisions++; stat.seconds += e.seconds || 0; stat.tokens += e.usage?.output || 0;
+      hold = clamp(0.7 + e.comment.length / 24, 0.9, 5);
+      if (e.then === "stop") {
+        for (const [c, v] of Object.entries(s.runners)) {
+          s.saved[p][c] = v;
+          if (v === HEIGHT[c]) { s.claimed[c] = p; delete s.saved[1 - p][c]; }
+        }
+        s.runners = {};
+      }
+    } else { stat.busts++; s.runners = {}; }
+    rest = clone(s);
+    const roll = 0.55, think = e.type === "bust" ? 0.45 : 0.4, end = e.then === "roll" ? 0.35 : 0.8;
+    const dur = roll + think + hold + end;
+    SCENES.push({i, e, t, dur, roll, think, hold, before, after, rest, stats: stats.map(x => ({...x}))});
+    t += dur;
+  });
+  TOTAL = t + 1 + OUTRO;
+  return TOTAL;
+}
+
+const CELL = 50, GAP = 5, CX = 960, CY = 440;
+const cx = c => CX + (c - 7) * (CELL + 14);
+const cy = (c, step) => CY + (HEIGHT[c] * (CELL - 6)) / 2 - (step - 0.5) * (CELL - 6);
+
+function piece(c, step, p, kind) {
+  // Saved markers sit side by side in a cell so both players can share it.
+  const x = cx(c) + (kind === "runner" ? 0 : p === 0 ? -11 : 11), y = cy(c, step);
+  if (kind === "runner")
+    return `<circle cx="${x}" cy="${y}" r="16" fill="var(--text)" stroke="${COLOR[p]}" stroke-width="6"/>`;
+  return `<circle cx="${x}" cy="${y}" r="10" fill="${COLOR[p]}" stroke="var(--surface)" stroke-width="2"/>`;
+}
+
+function board(s, p, from, k, fall) {
+  let o = "";
+  for (const c of COLS) {
+    const owner = s.claimed[c];
+    for (let r = 1; r <= HEIGHT[c]; r++) {
+      const fill = owner !== undefined ? COLOR[owner] : "var(--cell)";
+      o += `<rect x="${cx(c) - CELL / 2}" y="${cy(c, r) - (CELL - 6 - GAP) / 2}" width="${CELL}" height="${CELL - 6 - GAP}" rx="6" fill="${fill}" ${owner !== undefined ? 'opacity=".55"' : ""}/>`;
+    }
+    o += `<text class="mid" x="${cx(c)}" y="${cy(c, HEIGHT[c]) - 32}" font-size="26" font-weight="700">${c}</text>`;
+    if (owner !== undefined)
+      o += `<text class="mid" x="${cx(c)}" y="${CY + 12}" font-size="34" font-weight="800">${"AB"[owner]}</text>`;
+  }
+  for (const q of [0, 1]) for (const [c, v] of Object.entries(s.saved[q]))
+    if (s.claimed[c] === undefined) o += piece(+c, v, q, "saved");
+  for (const [c, v] of Object.entries(s.runners)) {
+    const start = from ? (from.runners[c] ?? from.saved[p][c] ?? 0) : v;
+    const at = start + (v - start) * k;
+    o += `<g ${fall ? `opacity="${(1 - fall).toFixed(3)}" transform="translate(0 ${(fall * 60).toFixed(1)})"` : ""}>${piece(+c, Math.max(at, 0.5), p, "runner")}</g>`;
+  }
+  return o;
+}
+
+function die(x, y, n, ring) {
+  let o = `<rect x="${x - 38}" y="${y - 38}" width="76" height="76" rx="14" fill="#f4f4f2" stroke="${ring || "none"}" stroke-width="7"/>`;
+  for (const [a, b] of PIPS[n]) o += `<circle cx="${x + a * 20}" cy="${y + b * 20}" r="8" fill="#191919"/>`;
+  return o;
+}
+
+// Order the dice so the chosen pair sums sit together: [[d,d],[d,d]].
+function split(dice, move) {
+  const [a, b, c, d] = dice, sums = [[[a, b], [c, d]], [[a, c], [b, d]], [[a, d], [b, c]]];
+  const cols = [...new Set(move)], sum = q => q[0] + q[1];
+  const fits = sums.filter(q => cols.every(m => q.some(x => sum(x) === m)));
+  // Two advances in one column come from a double, unless the column was one step from the top.
+  if (cols.length === 1 && move.length === 2) return fits.find(q => sum(q[0]) === sum(q[1])) || fits[0];
+  return fits[0];
+}
+
+function diceRow(sc, u) {
+  const {e} = sc, y = 868;
+  if (u < sc.roll) {
+    const tick = Math.floor(u / 0.07);
+    return [0, 1, 2, 3].map(i => die(CX - 159 + i * 106, y, 1 + ((sc.i * 31 + tick * 7 + i * 13 + tick * i) % 6))).join("");
+  }
+  if (e.type === "bust" || u < sc.roll + sc.think)
+    return e.dice.map((n, i) => die(CX - 159 + i * 106, y, n)).join("");
+  const move = e.moves[e.option], pairs = split(e.dice, move);
+  return pairs.map((q, j) => {
+    const sum = q[0] + q[1], used = move.includes(sum), x = CX + (j ? 125 : -125);
+    return `<g ${used ? "" : 'opacity=".4"'}>${die(x - 44, y, q[0], used && COLOR[e.player])}${die(x + 44, y, q[1], used && COLOR[e.player])}
+      <text class="mid" x="${x}" y="${y + 74}" font-size="24" font-weight="700">${sum}</text></g>`;
+  }).join("");
+}
+
+function panel(p, sc, u) {
+  const x = p ? 1440 : 40, w = 440, active = sc && sc.e.player === p, name = M.players[p].label;
+  const st = sc ? sc.stats[p] : {busts: 0, decisions: 0, seconds: 0, tokens: 0};
+  const settled = sc && u > sc.roll + sc.think + sc.hold;
+  const s = sc ? (settled ? sc.rest : sc.before) : {claimed: {}};
+  const won = Object.values(s.claimed).filter(q => q === p).length;
+  let o = `<rect x="${x}" y="110" width="${w}" height="640" rx="18" fill="var(--panel)" stroke="${active ? COLOR[p] : "var(--line)"}" stroke-width="${active ? 5 : 2}"/>
+    <circle cx="${x + 46}" cy="166" r="17" fill="${COLOR[p]}"/>
+    <text x="${x + 76}" y="177" font-size="33" font-weight="700">${esc(name)}</text>
+    <text class="muted" x="${x + 28}" y="228" font-size="22">Columns won</text>`;
+  for (let i = 0; i < 3; i++)
+    o += `<rect x="${x + 190 + i * 74}" y="206" width="62" height="28" rx="7" fill="${i < won ? COLOR[p] : "var(--cell)"}"/>`;
+  const rows = [["Decisions", st.decisions], ["Busts", st.busts],
+    ["Avg. thinking time", st.decisions && st.seconds ? (st.seconds / st.decisions).toFixed(1) + " s" : "–"],
+    ["Output tokens", st.tokens ? st.tokens.toLocaleString("en-US") : "–"]];
+  rows.forEach(([k, v], i) => {
+    o += `<text class="muted" x="${x + 28}" y="${286 + i * 40}" font-size="22">${k}</text>
+      <text class="end num" x="${x + w - 28}" y="${286 + i * 40}" font-size="24" font-weight="600">${v}</text>`;
+  });
+  o += `<line x1="${x + 28}" x2="${x + w - 28}" y1="438" y2="438" stroke="var(--line)" stroke-width="2"/>`;
+  if (active && u >= sc.roll) {
+    const e = sc.e, revealed = u >= sc.roll + sc.think;
+    if (!revealed) o += `<text class="muted" x="${x + 28}" y="488" font-size="26">${e.type === "bust" ? "No legal move…" : "Thinking…"}</text>`;
+    else if (e.type === "decision") {
+      wrap(e.comment, 30).slice(0, 7).forEach((line, i) => {
+        o += `<text x="${x + 28}" y="${488 + i * 36}" font-size="27">${esc(line)}</text>`;
+      });
+      if (e.seconds) o += `<text class="muted" x="${x + 28}" y="728" font-size="20">Answered in ${e.seconds.toFixed(1)} s${e.forced ? " · invalid reply, move forced" : ""}</text>`;
+    }
+  }
+  return o;
+}
+
+function verdict(sc, u) {
+  const {e} = sc, shown = u >= sc.roll + sc.think;
+  const risk = Object.keys(sc.before.runners).length || e.risk ? `Bust risk on this roll: ${pct(e.risk)}` : "First roll of the turn";
+  let o = `<text class="mid muted" x="${CX}" y="802" font-size="22">${risk}</text>`;
+  if (e.type === "bust" && shown)
+    o += `<text class="mid" x="${CX}" y="985" font-size="44" font-weight="800">✕ BUST: turn lost</text>`;
+  if (e.type === "decision" && u >= sc.roll + sc.think + 0.45)
+    o += `<text class="mid" x="${CX}" y="985" font-size="34" font-weight="800">${e.then === "stop" ? "■ STOP and save" : "↻ ROLL AGAIN"}</text>`;
+  return o;
+}
+
+// Player A's estimated win probability so far, on one 0-100% axis.
+function winChart(n, x, y, w, h) {
+  const pts = [0.5, ...M.steps.slice(0, n).map(s => s.win_a)], N = M.steps.length;
+  const X = i => x + (i / N) * w, Y = v => y + (1 - v) * h;
+  const d = pts.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+  const end = pts.length - 1;
+  return `<line x1="${x}" x2="${x + w}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line)" stroke-width="2"/>
+    <line x1="${x}" x2="${x + w}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--cell)" stroke-width="1"/>
+    <line x1="${x}" x2="${x + w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--cell)" stroke-width="1"/>
+    ${[1, .5, 0].map(v => `<text class="muted" x="${x + w + 10}" y="${Y(v) + 6}" font-size="17">${pct(v)}</text>`).join("")}
+    <path d="${d}" fill="none" stroke="${COLOR[0]}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${X(end)}" cy="${Y(pts[end])}" r="7" fill="${COLOR[0]}" stroke="var(--surface)" stroke-width="2"/>`;
+}
+
+function sideChart(sc, u) {
+  // Bottom corners: each side's current chance as a number; the line sits between them in the lower band.
+  const n = u >= sc.roll + sc.think ? sc.i + 1 : sc.i, v = n ? M.steps[n - 1].win_a : 0.5;
+  let o = "";
+  [v, 1 - v].forEach((q, p) => {
+    const x = p ? 1440 : 40;
+    o += `<text class="muted" x="${x + 4}" y="800" font-size="22">Estimated win chance</text>
+      <text class="num" x="${x}" y="866" font-size="64" font-weight="700">${pct(q)}</text>`;
+  });
+  return o + `<text class="muted" x="180" y="858" font-size="20">${esc(M.players[0].label)}, over the match</text>`
+    + winChart(n, 40, 890, 390, 130)
+    + `<text class="muted end" x="1880" y="1020" font-size="18">Estimate: play-outs with a fixed strategy on both sides</text>`;
+}
+
+function scene(sc, u) {
+  const {e} = sc, p = e.player, reveal = sc.roll + sc.think, settle = reveal + sc.hold;
+  let b;
+  if (e.type === "bust") b = board(sc.before, p, null, 1, u < reveal ? 0 : ease((u - reveal) / 1));
+  else if (u < reveal) b = board(sc.before, p, null, 1, 0);
+  else if (u < settle) b = board(sc.after, p, sc.before, ease((u - reveal) / 0.4), 0);
+  else b = board(sc.rest, p, null, 1, 0);
+  return `<text x="40" y="70" font-size="34" font-weight="700">Can't Stop: AI vs AI</text>
+    <text class="muted end" x="1880" y="70" font-size="26">Turn ${e.turn} · first to 3 columns wins</text>`
+    + b + panel(0, sc, u) + panel(1, sc, u) + diceRow(sc, u) + verdict(sc, u) + sideChart(sc, u);
+}
+
+function intro(t) {
+  const k = ease(t / 0.6).toFixed(3);
+  return `<g opacity="${k}"><text class="mid" x="960" y="330" font-size="92" font-weight="800">Can't Stop</text>
+    <text class="mid muted" x="960" y="400" font-size="36">Two AI models, one push-your-luck dice game</text>
+    ${[0, 1].map(p => `<circle cx="${p ? 1350 : 570}" cy="560" r="34" fill="${COLOR[p]}"/>
+      <text class="mid" x="${p ? 1350 : 570}" y="660" font-size="50" font-weight="700">${esc(M.players[p].label)}</text>`).join("")}
+    <text class="mid muted" x="960" y="576" font-size="44">vs</text>
+    <text class="mid muted" x="960" y="850" font-size="30">Roll four dice, climb the columns, stop before you bust. First to finish 3 columns wins.</text></g>`;
+}
+
+function outro(t) {
+  const [A, B] = M.players, w = M.winner, k = ease(t / 0.5).toFixed(3);
+  const rows = [["Columns won", q => q.columns.length], ["Turns", q => q.turns],
+    ["Busts (expected for the risks taken)", q => `${q.busts} (${q.expected_busts.toFixed(1)})`],
+    ["Average bust risk accepted", q => (q.mean_risk_taken * 100).toFixed(1) + "%"],
+    ["Win chance lost per decision", q => (q.mean_cost * 100).toFixed(1) + " pts"],
+    ["Median time per decision", q => q.median_seconds === null ? "–" : q.median_seconds.toFixed(1) + " s"],
+    ["Output tokens", q => q.tokens.output ? q.tokens.output.toLocaleString("en-US") : "–"]];
+  return `<g opacity="${k}"><circle cx="960" cy="140" r="30" fill="${w === null ? "var(--muted)" : COLOR[w]}"/>
+    <text class="mid" x="960" y="250" font-size="72" font-weight="800">${w === null ? "No winner" : esc(M.players[w].label) + " wins"}</text>
+    ${[A, B].map((q, p) => `<circle cx="${p ? 1330 : 990}" cy="341" r="11" fill="${COLOR[p]}"/><text x="${p ? 1350 : 1010}" y="351" font-size="28" font-weight="700">${esc(q.label)}</text>`).join("")}
+    ${rows.map(([label, get], i) => `<line x1="300" x2="1640" y1="${380 + i * 68}" y2="${380 + i * 68}" stroke="var(--line)" stroke-width="2"/>
+      <text class="muted" x="300" y="${425 + i * 68}" font-size="30">${label}</text>
+      ${[A, B].map((q, p) => `<text class="num" x="${p ? 1350 : 1010}" y="${425 + i * 68}" font-size="32" font-weight="600">${get(q)}</text>`).join("")}`).join("")}
+    <text class="mid muted" x="960" y="930" font-size="26">One game is mostly luck. It does not show which model is better.</text>
+    <text class="mid muted" x="960" y="975" font-size="22">Fan project, not affiliated with the game's publisher or the AI companies.</text></g>`;
+}
+
+// Draw the moment `t` (seconds). Returns whether the picture changed since the last call.
+function draw(t) {
+  let html;
+  const end = SCENES.at(-1);
+  if (t < INTRO) html = intro(t);
+  else if (t >= end.t + end.dur + 1) html = outro(t - end.t - end.dur - 1);
+  else {
+    const sc = SCENES.findLast(s => s.t <= t + 1e-9);
+    html = scene(sc, Math.min(t - sc.t, sc.dur));
+  }
+  if (html === last) return false;
+  document.getElementById("stage").innerHTML = last = html;
+  return true;
+}
+</script>

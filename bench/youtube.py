@@ -1,0 +1,95 @@
+"""Upload a finished run to YouTube. Uploads are private unless told otherwise."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from .players import CONFIG_DIR
+from .render import match_data
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+CLIENT = CONFIG_DIR / "youtube_client.json"  # OAuth "Desktop app" client from Google Cloud
+TOKEN = CONFIG_DIR / "youtube_token.json"
+
+
+def metadata(run: Path, privacy: str) -> dict:
+    """Title and description. The result is kept out of both, so viewers aren't spoiled."""
+    a = match_data(run)
+    A, B = (p["label"] for p in a["players"])
+    description = f"""{A} plays {B} at Can't Stop, the push-your-luck dice game: roll four dice, climb the columns, \
+and stop before you bust. First to finish three columns wins.
+
+Every move and every comment on screen was written by the models during the match. Neither had tools, memory \
+between moves, or human help. The board is a recording of the match log with the waiting time cut out.
+
+Win chances are estimates from {a["rollouts"]} simulated play-outs per option. One game is mostly luck and does \
+not show which model is better.
+
+Fan project, not affiliated with the game's publisher or the AI companies."""
+    return {
+        "snippet": {
+            "title": f"{A} vs {B}: Can't Stop, AI vs AI"[:100],
+            "description": description,
+            "tags": ["AI vs AI", "LLM benchmark", "Can't Stop", "board games", A, B],
+            "categoryId": "20",  # Gaming
+        },
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
+    }
+
+
+def login() -> None:
+    """One-time consent. Works over SSH: approve in any browser, then paste the address it lands on."""
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    if not CLIENT.exists():
+        raise SystemExit(f"Put the OAuth client JSON from Google Cloud at {CLIENT} first (see README).")
+    flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES, redirect_uri="http://localhost:8765/")
+    url, state = flow.authorization_url(access_type="offline", prompt="consent")
+    print(f"1. Open this link and approve access for the channel to upload to:\n\n{url}\n")
+    print("2. The browser then shows a page that can't load (localhost:8765). That is expected.")
+    query = parse_qs(urlparse(input("3. Paste the full address of that page here: ").strip()).query)
+    if query.get("state") != [state] or "code" not in query:
+        raise SystemExit("That address is not from this sign-in. Run the command again.")
+    flow.fetch_token(code=query["code"][0])
+    _save(flow.credentials)
+    print(f"Signed in. Saved {TOKEN}")
+
+
+def _save(creds) -> None:
+    TOKEN.touch(mode=0o600)
+    TOKEN.write_text(creds.to_json())
+
+
+def upload(run: Path, privacy: str = "private") -> str:
+    """Upload once: a run that already has a video id is not uploaded again."""
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    done = run / "youtube.json"
+    if done.exists():
+        return json.loads(done.read_text())["url"]
+    if not TOKEN.exists():
+        raise SystemExit("Not signed in to YouTube. Run: uv run bench youtube-login")
+    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    if not creds.valid:
+        creds.refresh(Request())
+        _save(creds)
+    request = build("youtube", "v3", credentials=creds).videos().insert(
+        part="snippet,status",
+        body=metadata(run, privacy),
+        media_body=MediaFileUpload(str(run / "video.mp4"), mimetype="video/mp4", resumable=True, chunksize=8 << 20),
+    )
+    response = None
+    while response is None:
+        _, response = request.next_chunk(num_retries=5)
+    result = {
+        "url": f"https://youtu.be/{response['id']}",
+        "requested_privacy": privacy,
+        "actual_privacy": response["status"]["privacyStatus"],
+    }
+    done.write_text(json.dumps(result, indent=1))
+    return result["url"]
