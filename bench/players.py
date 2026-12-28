@@ -82,7 +82,9 @@ def over_ssh(host: str, cmd: list[str], timeout: float) -> list[str]:
     """Run `cmd` on `host`, in a folder of its own, with the prompt still arriving on stdin."""
     remote = f'export PATH="$HOME/.local/bin:$PATH"; d="$HOME/.cache/ai-game-bench"; mkdir -p "$d" && cd "$d" && '
     remote += f"exec timeout {timeout:.0f} {shlex.join(cmd)}"
-    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, f"bash -c {shlex.quote(remote)}"]
+    # Keep-alives make a silently dropped connection fail within 15 s, so the call is retried.
+    options = ["BatchMode=yes", "ConnectTimeout=15", "ServerAliveInterval=5", "ServerAliveCountMax=3"]
+    return ["ssh", *(x for o in options for x in ("-o", o)), host, f"bash -c {shlex.quote(remote)}"]
 
 
 def ask_claude(spec: Spec, system: str, prompt: str, timeout: float) -> Reply:
