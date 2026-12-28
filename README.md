@@ -52,7 +52,8 @@ uv run bench check
 `check` asks each provider one question and lists the sign-ins that are missing. It also needs Google Chrome.
 Tokens are stored in `~/.config/ai-game-bench`, never in this repo.
 
-**Claude:** run `./scripts/claude_token.sh` once. It creates a long-lived subscription token.
+**Claude:** run `./scripts/claude_token.sh` once and approve in the browser. It creates a long-lived subscription
+token, tests it and saves it.
 
 **YouTube:**
 
@@ -61,6 +62,10 @@ Tokens are stored in `~/.config/ai-game-bench`, never in this repo.
    expires every 7 days.
 3. Create an OAuth client of type *Desktop app* and save its JSON as `~/.config/ai-game-bench/youtube_client.json`.
 4. Run `uv run bench youtube-login` and follow the steps. Google warns that the app is unverified; it is your own.
+
+**Secrets:** `uv run bench secrets push` saves the tokens to the Azure Key Vault `vas-default` as
+`ai-game-bench-*`. On another machine, `uv run bench secrets pull` restores them. Both need `az login`; matches
+don't, because they read the local copies.
 
 ## Why not BoardGameArena
 

@@ -7,7 +7,7 @@ import json
 import secrets
 from pathlib import Path
 
-from . import analysis, match, players, render, youtube
+from . import analysis, match, players, render, vault, youtube
 
 RUNS = Path("runs")
 
@@ -48,6 +48,8 @@ def main() -> None:
     p.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     p.add_argument("--dry-run", action="store_true", help="print the title and description only")
     sub.add_parser("youtube-login", help="one-time YouTube sign-in")
+    p = sub.add_parser("secrets", help="save secrets to Azure Key Vault, or restore them from it")
+    p.add_argument("direction", choices=["push", "pull"])
     sub.add_parser("check", help="test every login the bench needs")
     a = parser.parse_args()
 
@@ -78,5 +80,7 @@ def main() -> None:
             print(youtube.upload(a.run, a.privacy))
     elif a.command == "youtube-login":
         youtube.login()
+    elif a.command == "secrets":
+        vault.push() if a.direction == "push" else vault.pull()
     elif a.command == "check":
         raise SystemExit(check())
